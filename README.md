@@ -25,7 +25,7 @@ iPhone / Android  ──Wi-Fi or USB──►  rustcam.exe  ──shared memory�
   queues: when the pipeline falls behind, the stale frame is dropped instead of
   building a lag buffer. Typically **~30 fps, ~1.5 ms JPEG decode, 0 dropped
   frames, ~2-3 % of one CPU core** at 720p.
-* **Small and driver-free.** `rustcam.exe` (5.4 MB) + `rustcam_vcam.dll`
+* **Small and driver-free.** `rustcam.exe` (5.5 MB) + `rustcam_vcam.dll`
   (0.2 MB). No Qt, no .NET, no installer, no kernel driver. The virtual camera
   is a user-mode DirectShow filter registered per-user (no admin prompt).
 * **Runs in the background.** Closing the window can keep RustCam streaming in
@@ -154,12 +154,12 @@ DroidCam, 1280x720:
 | iPhone over Wi-Fi | 28-30 fps, 25-36 Mbit/s, decode p50 1.84 ms |
 | JPEG decode (`dcam-codec`, release) | 720p: 0.76 ms · 1080p: 1.56 ms (`decode_into` fast path) |
 | Virtual camera without any producer | animated test pattern, so capture never fails |
-| Binary footprint | `rustcam.exe` 5.4 MB + `rustcam_vcam.dll` 0.2 MB |
+| Binary footprint | `rustcam.exe` 5.5 MB + `rustcam_vcam.dll` 0.2 MB |
 
-Measured on the same machine by the user: the original DroidCam client idles
-around 69 MB with 1-2 % CPU; RustCam holds ~60 MB with ~0.2 % CPU (Task Manager
-percentages, 16-thread CPU). See [docs/OPTIMIZATION.md](docs/OPTIMIZATION.md)
-for the memory design and the before/after numbers.
+Task Manager percentages are per 16-thread CPU; the "of one core" figures are
+`Process.TotalProcessorTime` deltas. Memory design and the before/after numbers
+are in [docs/OPTIMIZATION.md](docs/OPTIMIZATION.md); the head-to-head with the
+original client is in [COMPARISON.md](COMPARISON.md).
 
 Full benchmark method and raw numbers: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 

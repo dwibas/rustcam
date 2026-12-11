@@ -361,7 +361,7 @@ All of the following were executed on the development machine, not inferred:
 | Test pattern fallback | capture works with no producer at all (animated pattern), so consumers never freeze |
 | Per-user registration | `rustcam.exe --register-vcam` from `dist\` (HKCU, no elevation), device appears, capture works |
 | Codec benchmark | 720p 0.76 ms/frame, 1080p 1.56 ms/frame (`decode_into`, release) |
-| Footprint (after memory pass) | `rustcam.exe` 5.4 MB, `rustcam_vcam.dll` 0.2 MB, 56-60 MB private working set streaming 720p (41 MB idle), ~95-99 MB total working set, ~2-3 % of one core (Task Manager ~0.2 %) |
+| Footprint (after memory pass) | `rustcam.exe` 5.5 MB, `rustcam_vcam.dll` 0.2 MB, 56-60 MB private working set streaming 720p (41 MB idle), ~95-99 MB total working set, ~2-3 % of one core (Task Manager ~0.2 %) |
 
 Known gaps: audio (Speex) and the optional H.264 stream are not implemented;
 x64 only; no `ISpecifyPropertyPages`; Zoom/Teams/Chrome share ffmpeg's device
