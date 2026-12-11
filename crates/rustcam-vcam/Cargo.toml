@@ -1,0 +1,45 @@
+[package]
+name = "rustcam-vcam"
+description = "DirectShow virtual camera source filter (RustCam Virtual Camera)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "rustcam_vcam"
+crate-type = ["cdylib", "rlib"]
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Media",
+    "Win32_Media_DirectShow",
+    "Win32_Media_KernelStreaming",
+    "Win32_Media_MediaFoundation",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_Security",
+] }
+# `#[implement]` (COM vtable generation) lives in windows-core's default
+# `proc-macros` feature; the `windows` crate disables default features, so we
+# depend on windows-core directly (same version) to enable it.
+windows-core = "0.101"
+# Frame source. Optional so the filter still builds (test-pattern only) while the
+# dcam-shm crate is being written in parallel; enabled by default once the
+# channel crate provides the frozen section-3 API. Windows-only target: on
+# Linux this crate is an empty stub (the v4l2loopback daemon in
+# `rustcam-v4l2` is the consumer there).
+dcam-shm = { workspace = true, optional = true }
+
+[features]
+# The shared-memory channel is the production frame source. Disable it to build
+# a test-pattern-only DLL (e.g. for debugging without the app running).
+default = ["shm"]
+shm = ["dep:dcam-shm"]

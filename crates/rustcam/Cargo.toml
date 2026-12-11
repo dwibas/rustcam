@@ -1,0 +1,46 @@
+[package]
+name = "rustcam"
+description = "RustCam - low-latency DroidCam client with a virtual camera (DirectShow on Windows, v4l2loopback on Linux)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rustcam"
+path = "src/main.rs"
+
+[dependencies]
+dcam-proto = { workspace = true }
+dcam-codec = { workspace = true }
+dcam-shm = { workspace = true }
+
+eframe = { version = "0.38", default-features = false, features = [
+    "default_fonts",
+    "glow",
+] }
+bytemuck = { version = "1", features = ["extern_crate_alloc"] }
+
+# Windows-only: DirectShow registration, system tray, single-instance event.
+# Used for the one true registration implementation (register/unregister), so
+# the app and the DLL can never disagree about registry keys.
+[target.'cfg(windows)'.dependencies]
+rustcam-vcam = { path = "../rustcam-vcam" }
+winreg = "0.55"
+tray-icon = "0.28"
+windows = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_System_Threading",
+] }
+
+# Linux: X11/Wayland windowing for the glow renderer (the base eframe dep
+# above is window-system-free), plus libc for the semaphore-based
+# single-instance signal and process spawning.
+[target.'cfg(target_os = "linux")'.dependencies]
+eframe = { version = "0.38", default-features = false, features = [
+    "default_fonts",
+    "glow",
+    "x11",
+    "wayland",
+    "clipboard",
+] }
+libc = "0.2"

@@ -1,0 +1,21 @@
+[package]
+name = "mock-phone"
+description = "Fake DroidCam phone: MJPEG-over-TCP test double for hardware-free stack testing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# JPEG encoding of the synthetic frames; this is a test tool, the real client
+# never encodes JPEG.
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+# Clean Ctrl-C shutdown without a platform FFI block.
+ctrlc = "3"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+# Lets the integration tests cross-check the mock against the real client
+# implementation (handshake + frame parsing) instead of a second hand-rolled parser.
+dcam-proto = { workspace = true }

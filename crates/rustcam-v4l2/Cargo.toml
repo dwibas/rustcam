@@ -1,0 +1,16 @@
+[package]
+name = "rustcam-v4l2"
+description = "Linux virtual camera: reads the RustCam shared-memory frame channel and writes it to a v4l2loopback device"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rustcam-v4l2"
+path = "src/main.rs"
+
+[dependencies]
+dcam-shm = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

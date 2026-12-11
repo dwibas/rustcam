@@ -1,0 +1,16 @@
+# Normalise line endings so the tree checks out the same on Windows/macOS/Linux.
+* text=auto eol=lf
+
+# Windows-only build helpers keep CRLF.
+*.ps1 text eol=crlf
+
+# Binaries: never diff, never convert.
+*.png binary
+*.jpg binary
+*.ico binary
+*.exe binary
+*.dll binary
+*.avi binary
+
+# Cargo lock is generated but intentionally committed for a binary crate.
+Cargo.lock text eol=lf

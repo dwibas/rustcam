@@ -1,0 +1,13 @@
+[package]
+name = "probe"
+description = "DroidCam stream probe: connect, decode with dcam-codec, measure and dump PNG frames"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dcam-proto = { workspace = true }
+dcam-codec = { workspace = true }
+# PNG output for --out / --save-dir; probe is a diagnostic binary, the pipeline
+# itself never encodes images.
+image = { version = "0.25", default-features = false, features = ["png"] }

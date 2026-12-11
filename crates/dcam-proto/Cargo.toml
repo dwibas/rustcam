@@ -1,0 +1,8 @@
+[package]
+name = "dcam-proto"
+description = "DroidCam v3 wire protocol: MJPEG stream client, control channel, battery probe"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]

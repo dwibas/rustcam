@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/dcam-proto",
+    "crates/dcam-codec",
+    "crates/dcam-shm",
+    "crates/rustcam",
+    "crates/rustcam-vcam",
+    "crates/rustcam-v4l2",
+    "tools/mock-phone",
+    "tools/probe",
+    "tools/shm-source",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+dcam-proto = { path = "crates/dcam-proto" }
+dcam-codec = { path = "crates/dcam-codec" }
+dcam-shm = { path = "crates/dcam-shm" }
+zune-jpeg = "0.5"
+zune-core = "0.5"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[profile.release.package."*"]
+opt-level = 3

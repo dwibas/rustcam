@@ -1,0 +1,13 @@
+[package]
+name = "shm-source"
+description = "Publish a synthetic BGRA pattern into the RustCam shared-memory frame channel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "shm-source"
+path = "src/main.rs"
+
+[dependencies]
+dcam-shm = { workspace = true }
