@@ -1,5 +1,9 @@
 # RustCam — a Rust DroidCam client for Windows and Linux
 
+[![latest release](https://img.shields.io/github/v/release/dwibas/rustcam?label=download)](https://github.com/dwibas/rustcam/releases/latest)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![platform: Windows x64 + Linux](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20Linux-lightgrey)](#download)
+
 Use your iPhone or Android phone as a webcam, like DroidCam, but with a native
 Rust client and a virtual camera (DirectShow on Windows, v4l2loopback on
 Linux) that any app can pick up. **Linux:** see [docs/LINUX.md](docs/LINUX.md).
@@ -9,6 +13,24 @@ the DroidCam phone app's existing protocol; the desktop half is reimplemented in
 Rust and released under the MIT license.
 
 ![RustCam streaming from a phone](docs/app-screenshot.png)
+
+## Download
+
+No build required for Windows x64 — grab the latest release:
+
+**[⬇ RustCam v0.1.0 for Windows x64](https://github.com/dwibas/rustcam/releases/latest)**
+(`rustcam-0.1.0-win64.zip`, 2.9 MB — contains `rustcam.exe`, `rustcam_vcam.dll`
+and the docs)
+
+```powershell
+# after extracting the zip
+.\rustcam.exe --register-vcam    # per-user DirectShow registration, no admin needed
+.\rustcam.exe                   # then connect and pick "RustCam Virtual Camera"
+```
+
+Windows SmartScreen will warn because the binaries are unsigned — choose
+*More info → Run anyway*, or build it yourself (below). Linux users build from
+source: `./scripts/build.sh` (see [docs/LINUX.md](docs/LINUX.md)).
 
 ```text
 iPhone / Android  ──Wi-Fi or USB──►  rustcam.exe  ──shared memory──►  rustcam_vcam.dll
